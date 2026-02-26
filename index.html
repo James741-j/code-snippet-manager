@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnipVault | Code Snippet Manager</title>
+    <meta name="description" content="Advanced code snippet manager with syntax highlighting, tags, and sharing">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">{ } Snip<span>Vault</span></div>
+            <div class="search-box"><input type="text" id="searchInput" placeholder="🔍 Search snippets..." oninput="filterSnippets()"></div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="filterByCollection('all',this)">📁 All Snippets <span class="count" id="allCount">0</span></a>
+                <a href="#" class="nav-item" onclick="filterByCollection('favorites',this)">⭐ Favorites <span class="count" id="favCount">0</span></a>
+                <a href="#" class="nav-item" onclick="filterByCollection('recent',this)">🕐 Recent</a>
+                <div class="nav-divider"></div>
+                <div class="nav-label">LANGUAGES</div>
+                <a href="#" class="nav-item lang-item" onclick="filterByLang('javascript',this)"><span class="lang-dot" style="background:#f7df1e"></span> JavaScript</a>
+                <a href="#" class="nav-item lang-item" onclick="filterByLang('python',this)"><span class="lang-dot" style="background:#3776ab"></span> Python</a>
+                <a href="#" class="nav-item lang-item" onclick="filterByLang('html',this)"><span class="lang-dot" style="background:#e34f26"></span> HTML/CSS</a>
+                <a href="#" class="nav-item lang-item" onclick="filterByLang('typescript',this)"><span class="lang-dot" style="background:#3178c6"></span> TypeScript</a>
+                <a href="#" class="nav-item lang-item" onclick="filterByLang('rust',this)"><span class="lang-dot" style="background:#dea584"></span> Rust</a>
+                <a href="#" class="nav-item lang-item" onclick="filterByLang('go',this)"><span class="lang-dot" style="background:#00add8"></span> Go</a>
+                <div class="nav-divider"></div>
+                <div class="nav-label">TAGS</div>
+                <div class="tag-cloud" id="tagCloud"></div>
+            </nav>
+            <button class="btn-new" onclick="openEditor()">+ New Snippet</button>
+        </aside>
+        <main class="main">
+            <header class="header">
+                <h2 id="viewTitle">All Snippets</h2>
+                <div class="view-controls">
+                    <button class="view-btn active" onclick="setView('grid',this)">⊞</button>
+                    <button class="view-btn" onclick="setView('list',this)">☰</button>
+                    <select class="sort-select" onchange="sortSnippets(this.value)">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+            </header>
+            <div class="snippets-grid" id="snippetsGrid"></div>
+        </main>
+        <!-- Editor Panel -->
+        <aside class="editor-panel" id="editorPanel">
+            <div class="editor-header">
+                <h3 id="editorTitle">New Snippet</h3>
+                <div class="editor-actions">
+                    <button class="btn-save" onclick="saveSnippet()">💾 Save</button>
+                    <button class="btn-close" onclick="closeEditor()">✕</button>
+                </div>
+            </div>
+            <div class="editor-form">
+                <input type="text" id="snippetName" placeholder="Snippet name..." class="editor-name">
+                <input type="text" id="snippetDesc" placeholder="Short description..." class="editor-desc">
+                <div class="editor-meta">
+                    <select id="snippetLang">
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="html">HTML/CSS</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="rust">Rust</option>
+                        <option value="go">Go</option>
+                        <option value="sql">SQL</option>
+                        <option value="bash">Bash</option>
+                    </select>
+                    <input type="text" id="snippetTags" placeholder="Tags (comma separated)">
+                </div>
+                <div class="code-editor-wrapper">
+                    <div class="code-header"><span class="code-lang" id="codeLang">javascript</span><button onclick="formatCode()">✨ Format</button></div>
+                    <div class="line-numbers" id="lineNumbers"></div>
+                    <textarea id="codeEditor" class="code-editor" placeholder="Paste or write your code here..." oninput="updateLineNumbers()" onscroll="syncScroll()"></textarea>
+                </div>
+            </div>
+        </aside>
+        <div class="toast" id="toast"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
